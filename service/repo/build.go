@@ -203,18 +203,18 @@ func (bld *BuildService) getDistroFromYAML(f string) (string, error) {
 
 	base, ok := keys["base"].(string)
 	if !ok {
-		// Default to xenial when there is no base defined
-		return "xenial", nil
+		// Default to jammy when there is no base defined
+		return "jammy", nil
 	}
 
 	// Convert the base to a distro
 	switch base {
-	case "core18":
-		return "bionic", nil
-	case "core20":
-		return "focal", nil
+	case "core26":
+		return "resolute", nil
+	case "core24":
+		return "noble", nil
 	default:
-		return "xenial", nil
+		return "jammy", nil
 	}
 }
 

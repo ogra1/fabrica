@@ -60,7 +60,7 @@ def init_image(name):
 
 def main():
     create_storage()
-    for img in ['focal', 'bionic', 'xenial']:
+    for img in ['resolute', 'noble', 'jammy', 'focal']:
         init_image(img)
 
 main()
