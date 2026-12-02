@@ -172,7 +172,7 @@ func (run *runner) setSSHKey(cname, keyID string) (bool, error) {
 	}
 
 	// Add the ssh key to the container
-	if err := run.Connection.CreateContainerFile(cname, "/root/.ssh/id_rsa", lxd.ContainerFileArgs{
+	if err := run.Connection.CreateInstanceFile(cname, "/root/.ssh/id_rsa", lxd.InstanceFileArgs{
 		Content: bytes.NewReader(data),
 		Mode:    0600,
 	}); err != nil {
@@ -185,7 +185,7 @@ func (run *runner) setSSHKey(cname, keyID string) (bool, error) {
 	}
 
 	// Write the ssh-key password to a file
-	if err := run.Connection.CreateContainerFile(cname, "/root/.password", lxd.ContainerFileArgs{
+	if err := run.Connection.CreateInstanceFile(cname, "/root/.password", lxd.InstanceFileArgs{
 		Content: strings.NewReader(fmt.Sprintf("echo \"%s\"", key.Password)),
 		Mode:    0700,
 	}); err != nil {
@@ -213,7 +213,7 @@ func (run *runner) setSSHConfig(cname string, stdOutErr io.WriteCloser) error {
 	defer f.Close()
 
 	// Add the ssh config file to the container
-	return run.Connection.CreateContainerFile(cname, "/root/.ssh/config", lxd.ContainerFileArgs{
+	return run.Connection.CreateInstanceFile(cname, "/root/.ssh/config", lxd.InstanceFileArgs{
 		Content: f,
 		Mode:    0644,
 	})
@@ -238,7 +238,7 @@ func (run *runner) cloneRepoScript(cname, repo, branch string, passwordNeeded bo
 			}, "\n")
 	}
 
-	if err := run.Connection.CreateContainerFile(cname, "/root/clone", lxd.ContainerFileArgs{
+	if err := run.Connection.CreateInstanceFile(cname, "/root/clone", lxd.InstanceFileArgs{
 		Content: strings.NewReader(clone),
 		Mode:    0700,
 	}); err != nil {
@@ -257,17 +257,19 @@ func (run *runner) deleteContainer(cname string) error {
 }
 
 func (run *runner) createAndStartContainer(cname, distro string) error {
-	// Container creation request
-	req := api.ContainersPost{
+	// Container creation request (LXD >= 5.x removed the /containers REST
+	// endpoint in favour of /instances, so use the instance API)
+	req := api.InstancesPost{
 		Name: cname,
-		Source: api.ContainerSource{
+		Type: api.InstanceTypeContainer,
+		Source: api.InstanceSource{
 			Type:  "image",
 			Alias: "fabrica-" + distro,
 		},
 	}
 
 	// Get LXD to create the container (background operation)
-	op, err := run.Connection.CreateContainer(req)
+	op, err := run.Connection.CreateInstance(req)
 	if err != nil {
 		return err
 	}
@@ -279,12 +281,12 @@ func (run *runner) createAndStartContainer(cname, distro string) error {
 	}
 
 	// Get LXD to start the container (background operation)
-	reqState := api.ContainerStatePut{
+	reqState := api.InstanceStatePut{
 		Action:  "start",
 		Timeout: -1,
 	}
 
-	op, err = run.Connection.UpdateContainerState(cname, reqState, "")
+	op, err = run.Connection.UpdateInstanceState(cname, reqState, "")
 	if err != nil {
 		return err
 	}
@@ -315,7 +317,7 @@ func (run *runner) runInContainer(cname string, command []string, cwd string, st
 	}
 
 	// Setup the exec request
-	req := api.ContainerExecPost{
+	req := api.InstanceExecPost{
 		Environment: containerEnv,
 		Command:     command,
 		WaitForWS:   true,
@@ -323,13 +325,13 @@ func (run *runner) runInContainer(cname string, command []string, cwd string, st
 	}
 
 	// Setup the exec arguments (fds)
-	args := lxd.ContainerExecArgs{
+	args := lxd.InstanceExecArgs{
 		Stdout: stdOutErr,
 		Stderr: stdOutErr,
 	}
 
 	// Get the current state
-	op, err := run.Connection.ExecContainer(cname, req, &args)
+	op, err := run.Connection.ExecInstance(cname, req, &args)
 	if err != nil {
 		return err
 	}
@@ -352,7 +354,7 @@ func (run *runner) copyFile(cname, name, filePath string) (string, error) {
 
 	// Get the snap file from the container
 	log.Println("Copy file from:", inFile)
-	content, _, err := run.Connection.GetContainerFile(cname, inFile)
+	content, _, err := run.Connection.GetInstanceFile(cname, inFile)
 	if err != nil {
 		return "", fmt.Errorf("error fetching snap file: %v", err)
 	}
@@ -366,12 +368,12 @@ func (run *runner) copyFile(cname, name, filePath string) (string, error) {
 // stopAndDeleteContainer stops and removes the container
 func stopAndDeleteContainer(c lxd.InstanceServer, cname string) error {
 	// Get LXD to start the container (background operation)
-	reqState := api.ContainerStatePut{
+	reqState := api.InstanceStatePut{
 		Action:  "stop",
 		Timeout: -1,
 	}
 
-	op, err := c.UpdateContainerState(cname, reqState, "")
+	op, err := c.UpdateInstanceState(cname, reqState, "")
 	if err != nil {
 		return err
 	}
@@ -382,6 +384,6 @@ func stopAndDeleteContainer(c lxd.InstanceServer, cname string) error {
 	}
 
 	// Delete the container, but don't wait
-	_, err = c.DeleteContainer(cname)
+	_, err = c.DeleteInstance(cname)
 	return err
 }
