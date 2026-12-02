@@ -1,6 +1,6 @@
 module github.com/ogra1/fabrica
 
-go 1.26.0
+go 1.26.11
 
 require (
 	github.com/go-git/go-git/v5 v5.19.4
