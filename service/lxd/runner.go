@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"encoding/base64"
 	"fmt"
-	lxd "github.com/lxc/lxd/client"
-	"github.com/lxc/lxd/shared/api"
+	lxd "github.com/canonical/lxd/client"
+	"github.com/canonical/lxd/shared/api"
 	"github.com/ogra1/fabrica/datastore"
 	"github.com/ogra1/fabrica/service"
 	"github.com/ogra1/fabrica/service/system"
@@ -384,6 +384,6 @@ func stopAndDeleteContainer(c lxd.InstanceServer, cname string) error {
 	}
 
 	// Delete the container, but don't wait
-	_, err = c.DeleteInstance(cname)
+	_, err = c.DeleteInstance(cname, false)
 	return err
 }

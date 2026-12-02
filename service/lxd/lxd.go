@@ -2,7 +2,7 @@ package lxd
 
 import (
 	"fmt"
-	lxd "github.com/lxc/lxd/client"
+	lxd "github.com/canonical/lxd/client"
 	"github.com/ogra1/fabrica/datastore"
 	"github.com/ogra1/fabrica/domain"
 	"github.com/ogra1/fabrica/service/system"

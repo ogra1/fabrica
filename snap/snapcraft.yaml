@@ -152,7 +152,7 @@ parts:
     plugin: go
     source: .
     build-snaps:
-      - go@1.26/stable
+      - go@1.27/stable
     build-packages:
       - gcc
       - libc6-dev
