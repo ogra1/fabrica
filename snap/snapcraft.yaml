@@ -1,6 +1,6 @@
 name: fabrica
-base: core18
-version: '1.1.0'
+base: core26
+version: '2.0.0'
 summary: your own snap build factory
 description: |
   Fabrica is a web service to be run on an lxd appliance. It spawns a
@@ -36,15 +36,19 @@ description: |
 
   https://github.com/ogra1/fabrica/issues
 
+title: Fabrica
+license: AGPL-3.0
+contact: ogra@ubuntu.com
+issues: https://github.com/ogra1/fabrica/issues
+source-code: https://github.com/ogra1/fabrica
+website: https://github.com/ogra1/fabrica
+
 grade: stable
 confinement: strict
 
-architectures:
-  - build-on: armhf
-  - build-on: arm64
-  - build-on: amd64
-  - build-on: s390x
-  - build-on: ppc64el
+platforms:
+  amd64:
+  arm64:
 
 layout:
   /etc/ssh:
@@ -54,6 +58,8 @@ apps:
   init:
     command: bin/init.py
     daemon: simple
+    environment:
+      PYTHONPATH: $SNAP/pylibs
     plugs:
       - lxd
       - mount-observe
@@ -83,18 +89,25 @@ parts:
   react:
     plugin: nil
     source: .
+    build-packages:
+      - curl
+      - ca-certificates
+      - python3
+      - make
+      - g++
     override-build: |
-      # Install node and npm
-      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
+      # Install a pinned, node-sass@4-compatible Node (14).
+      # The old recipe used `nvm install lts/*` which is a floating alias
+      # that has since moved on to Node versions whose OpenSSL breaks the
+      # react-scripts 3.x build, so pin it explicitly.
+      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
       export NVM_DIR="$HOME/.nvm"
       . "$NVM_DIR/nvm.sh"
-      . "$NVM_DIR/bash_completion"
-
-      nvm install lts/*
-      nvm run node --version
+      nvm install 14
+      node --version
 
       cd webapp
-      npm install --unsafe-perm
+      npm install --unsafe-perm --no-audit --no-fund
       npm run build
 
       mkdir -p $SNAPCRAFT_PART_INSTALL/static/
@@ -102,25 +115,33 @@ parts:
       cp -r build/static/js $SNAPCRAFT_PART_INSTALL/static/
       cp -r build/static/images $SNAPCRAFT_PART_INSTALL/static/
       cp build/* $SNAPCRAFT_PART_INSTALL/static/ || :
-    build-packages:
-      - curl
-      - python-minimal
-      - python-dev
 
-
-  pylxd:
-    plugin: python
-    python-packages:
-      - cryptography == 3.3.2
-      - pylxd
+  pylibs:
+    plugin: nil
+    source: .
     build-packages:
-      - libffi-dev
-      - libssl-dev
+      - python3-pip
+    override-build: |
+      # The core26 runtime ships Python 3.14, so fetch wheels for the
+      # 3.14 interpreter (the build environment itself runs an older
+      # Python, which is why we pin --python-version/--abi explicitly).
+      case "${CRAFT_ARCH_BUILD_FOR}" in
+        arm64*) arch=aarch64 ;;
+        *) arch=x86_64 ;;
+      esac
+      pip3 install --target="$SNAPCRAFT_PART_INSTALL/pylibs" \
+        --only-binary=:all: \
+        --python-version 314 --implementation cp --abi cp314 \
+        --platform manylinux_2_28_${arch} --platform manylinux2014_${arch} \
+        'pylxd==2.4.3'
+    stage-packages:
+      - python3-minimal
+      - libpython3-stdlib
+
   scripts:
     source: .
     plugin: nil
     override-build: |
-      snapcraftctl build
       mkdir -p $SNAPCRAFT_PART_INSTALL/bin
       cp bin/init.py $SNAPCRAFT_PART_INSTALL/bin/
 
@@ -130,16 +151,15 @@ parts:
   application:
     plugin: go
     source: .
-    source-type: git
     build-packages:
+      - golang-go
       - gcc
+      - libc6-dev
     stage-packages:
       - git
-      - libcurl4-openssl-dev
 
   bin:
     source: snap/local
     plugin: dump
     organize:
       "*": /bin/
-
