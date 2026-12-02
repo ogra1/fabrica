@@ -151,8 +151,9 @@ parts:
   application:
     plugin: go
     source: .
+    build-snaps:
+      - go@1.26/stable
     build-packages:
-      - golang-go
       - gcc
       - libc6-dev
     stage-packages:
