@@ -19,10 +19,9 @@ import (
 )
 
 const (
-	statusInProgress    = "in-progress"
-	statusFailed        = "failed"
-	statusComplete      = "complete"
-	downloadFileMessage = "Archived snap package: "
+	statusInProgress = "in-progress"
+	statusFailed     = "failed"
+	statusComplete   = "complete"
 )
 
 // BuildSrv interface for building images
@@ -228,14 +227,6 @@ func (bld *BuildService) gitAuth(r domain.Repo) (transport.AuthMethod, error) {
 
 	// Set the ssh auth for git
 	return service.GitAuth(key, r.Repo)
-}
-
-// checkForDownloadFile parses the message to see if we have the download file path
-func (bld *BuildService) checkForDownloadFile(buildID, message string) {
-	p := strings.TrimPrefix(message, downloadFileMessage)
-	if err := bld.Datastore.BuildUpdateDownload(buildID, p); err != nil {
-		log.Println("Error storing download path:", err)
-	}
 }
 
 func nameFromRepo(repo string) string {
