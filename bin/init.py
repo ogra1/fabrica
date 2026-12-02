@@ -6,10 +6,18 @@ import shutil
 import sys
 import warnings
 from pylxd import Client
+from pylxd.models import Image
 
 client = Client()
 
 warnings.filterwarnings("ignore")
+
+# LXD >= 5.21 replaced the deprecated simplestreams server/protocol image
+# source with image registries. Stock LXD ships a built-in "ubuntu-daily"
+# registry (https://cloud-images.ubuntu.com/daily/); older releases still
+# only understand the simplestreams source, so keep it as a fallback.
+IMAGE_REGISTRY = "ubuntu-daily"
+SIMPLESTREAMS_URL = "https://cloud-images.ubuntu.com/daily"
 
 
 def convert(num):
@@ -29,14 +37,14 @@ def get_driver():
 
 def create_storage():
     snap_data = os.environ['SNAP_DATA']
-    free = ( shutil.disk_usage(snap_data)[-1] / 10 ) * 6
+    free = (shutil.disk_usage(snap_data)[-1] / 10) * 6
 
-    config = { "config": { "size": convert(free) },
-            "driver": get_driver(), "name": "default" }
+    config = {"config": {"size": convert(free)},
+              "driver": get_driver(), "name": "default"}
 
     try:
         client.storage_pools.get('default')
-    except:
+    except Exception:
         try:
             client.storage_pools.create(config)
         except Exception as ex:
@@ -46,21 +54,32 @@ def create_storage():
 
 def init_image(name):
     try:
-        if client.images.get_by_alias('fabrica-'+name):
-          print('Image: ' + 'fabrica-' + name + ' already exists')
-          return
-    except:
+        if client.images.get_by_alias('fabrica-' + name):
+            print('Image: ' + 'fabrica-' + name + ' already exists')
+            return
+    except Exception:
         print('Creating master image: ' + name)
 
-    image = client.images.create_from_simplestreams(
-        'https://cloud-images.ubuntu.com/daily',
-        name)
-    image.add_alias('fabrica-'+name, '')
+    if client.has_api_extension('image_registries'):
+        image = Image.create_from_registry(
+            client, IMAGE_REGISTRY, name, image_type='container')
+    else:
+        # LXD < 5.21
+        image = client.images.create_from_simplestreams(
+            SIMPLESTREAMS_URL, name)
+    image.add_alias('fabrica-' + name, '')
 
 
 def main():
     create_storage()
     for img in ['resolute', 'noble', 'jammy', 'focal']:
-        init_image(img)
+        try:
+            init_image(img)
+        except Exception as ex:
+            # A missing or unreachable daily image must not keep the other
+            # master images (and the snap services) from coming up.
+            print('Failed to create master image: %s (%s)' % (img, ex))
 
-main()
+
+if __name__ == '__main__':
+    main()
