@@ -32,11 +32,8 @@ func (dwn *DownloadWriteCloser) Write(b []byte) (int, error) {
 
 	// Check if we have the snapped line
 	log.Println(s)
-	if strings.Contains(s, "Snapped") {
-		parts := strings.Split(s, " ")
-		if len(parts) > 0 {
-			dwn.filename = dwn.cleanFilename(parts[1])
-		}
+	if name := dwn.parseFilename(s); name != "" {
+		dwn.filename = name
 	}
 
 	if err := dwn.Datastore.BuildLogCreate(dwn.BuildID, s); err != nil {
@@ -50,6 +47,29 @@ func (dwn *DownloadWriteCloser) cleanFilename(filePath string) string {
 	parts := strings.Split(filePath, ".snap")
 	name := parts[0] + ".snap"
 	return strings.Trim(name, "'")
+}
+
+// parseFilename extracts the produced snap file name from a snapcraft log line.
+//
+// snapcraft 2.x (old core18 build base) finished with:
+//
+//	Snapped 'name_version_arch.snap'
+//
+// snapcraft 9.x (core24/core26 build bases) finishes with:
+//
+//	Packed name_version_arch.snap
+//
+// Recognise both so the download step keeps working across the base upgrade.
+func (dwn *DownloadWriteCloser) parseFilename(line string) string {
+	for _, keyword := range []string{"Snapped ", "Packed "} {
+		if idx := strings.Index(line, keyword); idx >= 0 {
+			fields := strings.Fields(strings.TrimSpace(line[idx+len(keyword):]))
+			if len(fields) > 0 {
+				return dwn.cleanFilename(fields[0])
+			}
+		}
+	}
+	return ""
 }
 
 // Close is a noop to fulfill the interface
