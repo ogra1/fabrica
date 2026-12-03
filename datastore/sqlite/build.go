@@ -16,12 +16,12 @@ const createBuildTableSQL string = `
 		created          timestamp default current_timestamp,
         download         varchar(20) default '',
 		duration         int default 0,
-		branch           varchar(200) default 'master',
+		branch           varchar(200) default 'main',
 		container        varchar(200) default ''
 	)
 `
 const alterBuildTableSQL string = `
-	ALTER TABLE build ADD COLUMN branch varchar(200) default 'master'
+	ALTER TABLE build ADD COLUMN branch varchar(200) default 'main'
 `
 const alterBuildTableSQLcontainer string = `
 	ALTER TABLE build ADD COLUMN container varchar(200) default ''

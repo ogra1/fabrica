@@ -16,10 +16,10 @@ class Home extends Component {
             images: [{name: 'fabrica-resolute', available: true}, {name: 'fabrica-noble', available: true}, {name: 'fabrica-jammy', available: false}],
             connections: [{name: 'lxd', available: true}, {name: 'system-observe', available: false}],
             repos: [
-                {id:'aaa', name:'test', repo:'github.com/TestCompany/test', keyId:'a123', branch:'master', hash:'abcdef', created:'2020-05-14T19:01:34Z', modified:'2020-05-14T19:01:34Z'}
+                {id:'aaa', name:'test', repo:'github.com/TestCompany/test', keyId:'a123', branch:'main', hash:'abcdef', created:'2020-05-14T19:01:34Z', modified:'2020-05-14T19:01:34Z'}
             ],
             builds: [
-                {id:'bbb', name:'test', repo:'github.com/TestCompany/test', branch:'master', status:'in-progress', duration: 222, created:'2020-05-14T19:30:34Z'}
+                {id:'bbb', name:'test', repo:'github.com/TestCompany/test', branch:'main', status:'in-progress', duration: 222, created:'2020-05-14T19:30:34Z'}
             ],
             keys: [
                 {id:'a123', name:'example', username:'example'}

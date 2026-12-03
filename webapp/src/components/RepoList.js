@@ -12,7 +12,7 @@ class RepoList extends Component {
         this.state = {
             showAdd: false,
             repo: '',
-            branch: 'master',
+            branch: 'main',
             keyId: '',
             showDelete: false,
             delete: {deleteBuilds:false},

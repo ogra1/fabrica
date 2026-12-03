@@ -21,7 +21,7 @@ script or application. The API returns a JSON message with some common attribute
 >             "id": "btqvgbp105lvsv3ubhd0",
 >             "name": "fabrica",
 >             "repo": "https://github.com/ogra1/fabrica",
->             "branch": "master",
+>             "branch": "main",
 >             "keyId": "",
 >             "hash": "",
 >             "created": "2020-10-01T15:39:27Z",
@@ -31,7 +31,7 @@ script or application. The API returns a JSON message with some common attribute
 >             "id": "btqvh19105lvsv3ubhdg",
 >             "name": "logsync",
 >             "repo": "https://github.com/slimjim777/logsync",
->             "branch": "master",
+>             "branch": "main",
 >             "keyId": "",
 >             "hash": "",
 >             "created": "2020-10-01T15:40:53Z",
@@ -43,7 +43,7 @@ script or application. The API returns a JSON message with some common attribute
 
 > **Create a repository**
 > ```
-> curl -X POST -d '{"repo":"https://github.com/ogra1/fabrica", "branch":"master", "keyId":""}' http://localhost:8000/v1/repos
+> curl -X POST -d '{"repo":"https://github.com/ogra1/fabrica", "branch":"main", "keyId":""}' http://localhost:8000/v1/repos
 > ```
 > ```
 > {
@@ -154,7 +154,7 @@ E.g.
 ```
 {
     "repo": "https://github.com/ogra1/fabrica",
-    "branch": "master",
+    "branch": "main",
     "keyId": ""
 }
 ```

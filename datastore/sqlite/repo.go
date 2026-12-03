@@ -15,12 +15,12 @@ const createRepoTableSQL string = `
 		hash             varchar(200) default '',
 		created          timestamp default current_timestamp,
 		modified         timestamp default current_timestamp,
-		branch           varchar(200) default 'master',
+		branch           varchar(200) default 'main',
 		key_id           varchar(200) default ''
 	)
 `
 const alterRepoTableSQL string = `
-	ALTER TABLE repo ADD COLUMN branch varchar(200) default 'master'
+	ALTER TABLE repo ADD COLUMN branch varchar(200) default 'main'
 `
 const alterRepoTableKeySQL string = `
 	ALTER TABLE repo ADD COLUMN key_id varchar(200) default ''
