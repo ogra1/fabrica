@@ -90,24 +90,14 @@ parts:
     plugin: nil
     source: .
     build-packages:
-      - curl
-      - ca-certificates
-      - python3
-      - make
-      - g++
+      - nodejs
+      - npm
     override-build: |
-      # Install a pinned, node-sass@4-compatible Node (14).
-      # The old recipe used `nvm install lts/*` which is a floating alias
-      # that has since moved on to Node versions whose OpenSSL breaks the
-      # react-scripts 3.x build, so pin it explicitly.
-      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-      export NVM_DIR="$HOME/.nvm"
-      . "$NVM_DIR/nvm.sh"
-      nvm install 14
-      node --version
-
+      # react-scripts 5 + dart-sass run on the base's Node (22 on core26)
+      # directly -- no nvm / no pinned Node 14 needed anymore (that was
+      # only required for node-sass 4, now replaced by `sass`).
       cd webapp
-      npm install --unsafe-perm --no-audit --no-fund
+      npm install --no-audit --no-fund
       npm run build
 
       mkdir -p $SNAPCRAFT_PART_INSTALL/static/

@@ -1,4 +1,4 @@
-export default {
+const messages = {
     'add': 'Add',
     'add-key': 'Add ssh key',
     'add-repo': 'Add repository',
@@ -42,3 +42,5 @@ export default {
     'username-repo-help': 'username to access the remote repo',
     'view': 'View',
 }
+
+export default messages;
