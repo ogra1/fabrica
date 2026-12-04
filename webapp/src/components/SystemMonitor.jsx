@@ -16,7 +16,7 @@ function SystemMonitor({system}) {
                 <span className="monitor__value">{system.memory.toFixed(2)}%</span>
             </div>
             <div className="monitor__item">
-                <Icon name="storage" className="monitor__icon" />
+                <Icon name="storage-pool" className="monitor__icon" />
                 <span className="monitor__label" title="Disk usage">{T('disk')}</span>
                 <span className="monitor__value">{system.disk.toFixed(2)}%</span>
             </div>

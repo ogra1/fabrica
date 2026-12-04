@@ -6,13 +6,13 @@ import {setTheme} from "../theme";
 let links = ['settings'];
 
 // Subscribe to external changes of the theme (the toggle button mutates the
-// DOM attribute / localStorage), so the label re-renders when it changes.
+// root element / localStorage), so aria labels stay accurate.
 const themeStore = {
     subscribe(callback) {
         const observer = new MutationObserver(callback);
         observer.observe(document.documentElement, {
             attributes: true,
-            attributeFilter: ['data-theme', 'class'],
+            attributeFilter: ['class', 'data-theme'],
         });
         return () => observer.disconnect();
     },
@@ -39,7 +39,7 @@ function Header({environment}) {
 
     const themeButton = (label) => (
         <button
-            className="p-navigation__link"
+            className="p-navigation__link theme-toggle"
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={label}
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
@@ -56,7 +56,6 @@ function Header({environment}) {
                     <div className="p-navigation__logo">
                         <a href="/" className="p-navigation__link" onClick={closeMenu}>
                             <img src="/static/images/fabrica.png" alt="Fabrica" className="p-navigation__image" />
-                            <span className="p-navigation__logo-title">Fabrica</span>
                         </a>
                     </div>
                     <ul className="p-navigation__items">

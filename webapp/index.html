@@ -13,11 +13,14 @@
     <title>Fabrica - snap building factory</title>
     <script>
       // Apply the saved theme before first paint to avoid a flash.
-      // `light` is the default when nothing is stored.
-      document.documentElement.setAttribute(
-        'data-theme',
-        localStorage.getItem('fabrica-theme') || 'light'
-      );
+      // `light` is the default when nothing is stored. Vanilla framework
+      // reads the theme from the is-light / is-dark class, so set both.
+      (function () {
+        var theme = localStorage.getItem('fabrica-theme') || 'light';
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.classList.add(theme === 'dark' ? 'is-dark' : 'is-light');
+      })();
     </script>
   </head>
   <body>
