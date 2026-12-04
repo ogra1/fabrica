@@ -92,10 +92,20 @@ parts:
     build-packages:
       - nodejs
       - npm
+      - python3
     override-build: |
       # react-scripts 5 + dart-sass run on the base's Node (22 on core26)
       # directly -- no nvm / no pinned Node 14 needed anymore (that was
       # only required for node-sass 4, now replaced by `sass`).
+      #
+      # workaround for build.snapcraft.io builds
+      # https://bugs.launchpad.net/bugs/1886861
+      if [ -n "$http_proxy" ]; then
+        export ELECTRON_GET_USE_PROXY=1
+        export GLOBAL_AGENT_HTTP_PROXY="${http_proxy}"
+        export GLOBAL_AGENT_HTTPS_PROXY="${http_proxy}"
+      fi
+
       cd webapp
       npm install --no-audit --no-fund
       npm run build
