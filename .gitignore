@@ -9,3 +9,5 @@ build/
 parts/
 *.db
 connect
+# webapp build output (served by the backend from ./static)
+static/

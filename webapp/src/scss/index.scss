@@ -1,111 +1,12 @@
-// Import settings
-@import "./settings";
+// Fabrica application styles on top of Vanilla framework 4.
 
-// Import and include base Vanilla
-@import "node_modules/vanilla-framework/scss/build";
+// 1. App-specific settings (must come before the framework import so the
+//    !default values are picked up).
+@import './settings';
 
-// Import MAAS overrides of Vanilla patterns
-@import "./vanilla-overrides";
+// 2. The framework itself.
+@import 'vanilla-framework';
+@include vanilla;
 
-
-// Import and include MAAS global styles
-
-@import "./patterns_navigation";
-//@include maas-buttons;
-//@include maas-double-row;
-//@include maas-footer;
-//@include maas-forms;
-//@include maas-icons;
-//@include maas-links;
-@include maas-navigation;
-//@include maas-notifications;
-//@include maas-table-actions;
-//@include maas-tables;
-//@include maas-tabs;
-//@include maas-utilities;
-
-.field_value {
-  color: #666666;
-}
-
-.environment {
-  color: #cacaca;
-}
-
-pre {
-  white-space: pre-wrap;       /* css-3 */
-  white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
-  white-space: -o-pre-wrap;    /* Opera 7 */
-  word-wrap: break-word;       /* Internet Explorer 5.5+ */
-}
-
-.log {
-  background-color: #333333;
-  color: #eeeeee;
-  font-family: "Ubuntu Mono", Menlo, Consolas, monospace;
-  padding: 0.5em;
-  margin-bottom: 0.5em;
-}
-
-.log p {
-  max-width: none;
-}
-
-.milestone {
-  color: darkorange;
-}
-
-.col-small {
-  width: 5%;
-}
-
-.col-medium {
-  width: 20%;
-}
-
-.col-large {
-  width: 30%;
-}
-
-.action {
-  padding: 2px;
-  height: 1.8rem;
-  vertical-align: middle;
-}
-
-section {
-  margin-top: 1em;
-}
-
-.notification-list {
-  border-bottom: none;
-}
-
-.back-one {
-  z-index: -1;
-}
-
-.scroll-button {
-  z-index: 10;
-}
-
-footer {
-  position: fixed !important;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  margin-bottom: 1em;
-}
-
-.monitor {
-  border: 4px solid #666666;
-  background-color: #eeeeee;
-}
-
-.lozenge {
-  border-radius: 10px;
-  background-color: aliceblue;
-  text-align: center;
-  padding: 2px;
-  font-size: small;
-}
+// 3. App styles (theme aware via the .is-dark / .is-light root classes).
+@import './app';

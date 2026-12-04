@@ -2,16 +2,16 @@ import React from 'react';
 import {Row} from "@canonical/react-components";
 import SystemMonitor from "./SystemMonitor";
 
-function Footer(props) {
+function Footer({system}) {
     return (
         <footer>
-            <Row>
-                <div>
+            <div className="p-container">
+                <Row>
                     <div>
-                        <SystemMonitor system={props.system} />
+                        <SystemMonitor system={system} />
                     </div>
-                </div>
-            </Row>
+                </Row>
+            </div>
         </footer>
     );
 }

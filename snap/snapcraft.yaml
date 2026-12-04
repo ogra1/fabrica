@@ -94,9 +94,10 @@ parts:
       - npm
       - python3
     override-build: |
-      # react-scripts 5 + dart-sass run on the base's Node (22 on core26)
-      # directly -- no nvm / no pinned Node 14 needed anymore (that was
-      # only required for node-sass 4, now replaced by `sass`).
+      set +u
+      # Vite 7 + React 19 + dart-sass run on the base's Node (22 on core26)
+      # directly -- no nvm / no pinned Node needed anymore (that was only
+      # required for node-sass 4, long since replaced by `sass`).
       #
       # workaround for build.snapcraft.io builds
       # https://bugs.launchpad.net/bugs/1886861
@@ -110,11 +111,11 @@ parts:
       npm install --no-audit --no-fund
       npm run build
 
+      # Vite emits the finished app into webapp/dist/ (index.html + assets/).
+      # The backend serves everything under /static/ and renders
+      # static/index.html, so install the whole dist/ tree there.
       mkdir -p $SNAPCRAFT_PART_INSTALL/static/
-      cp -r build/static/css $SNAPCRAFT_PART_INSTALL/static/
-      cp -r build/static/js $SNAPCRAFT_PART_INSTALL/static/
-      cp -r build/static/images $SNAPCRAFT_PART_INSTALL/static/
-      cp build/* $SNAPCRAFT_PART_INSTALL/static/ || :
+      cp -r dist/* $SNAPCRAFT_PART_INSTALL/static/
 
   pylibs:
     plugin: nil

@@ -2,55 +2,55 @@ import axios from 'axios'
 import constants from './constants'
 
 let service = {
-    build: (repo, cancelCallback) => {
+    build: (repo) => {
         return axios.post(constants.baseUrl + 'build', {repo: repo});
     },
 
-    buildList: (cancelCallback) => {
+    buildList: () => {
         return axios.get(constants.baseUrl + 'builds');
     },
 
-    buildGet: (buildId, cancelCallback) => {
+    buildGet: (buildId) => {
         return axios.get(constants.baseUrl + 'builds/' + buildId);
     },
 
-    buildDelete: (buildId, cancelCallback) => {
+    buildDelete: (buildId) => {
         return axios.delete(constants.baseUrl + 'builds/' + buildId);
     },
 
-    repoList: (cancelCallback) => {
+    repoList: () => {
         return axios.get(constants.baseUrl + 'repos');
     },
 
-    repoCreate: (repo, branch, keyId, cancelCallback) => {
+    repoCreate: (repo, branch, keyId) => {
         return axios.post(constants.baseUrl + 'repos', {repo: repo, branch: branch, keyId: keyId});
     },
 
-    repoDelete: (repoId, deleteBuilds, cancelCallback) => {
+    repoDelete: (repoId, deleteBuilds) => {
         return axios.post(constants.baseUrl + 'repos/delete', {id: repoId, deleteBuilds: deleteBuilds});
     },
 
-    imageList: (cancelCallback) => {
+    imageList: () => {
         return axios.get(constants.baseUrl + 'check/images');
     },
 
-    connectionList: (cancelCallback) => {
+    connectionList: () => {
         return axios.get(constants.baseUrl + 'check/connections');
     },
 
-    systemMonitor: (cancelCallback) => {
+    systemMonitor: () => {
         return axios.get(constants.baseUrl + 'system');
     },
 
-    systemEnvironment: (cancelCallback) => {
+    systemEnvironment: () => {
         return axios.get(constants.baseUrl + 'system/environment');
     },
 
-    keysList: (cancelCallback) => {
+    keysList: () => {
         return axios.get(constants.baseUrl + 'keys');
     },
 
-    keysCreate: (key, cancelCallback) => {
+    keysCreate: (key) => {
         return axios.post(constants.baseUrl + 'keys', key);
     },
 }

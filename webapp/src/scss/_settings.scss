@@ -1,10 +1,7 @@
-// Vanilla settings:
-$grid-max-width: 1440 / 16 * 1rem; // express in rems for easier calculations
+// Vanilla framework theme customisations for Fabrica.
+//
+// Vanilla 4 is theme-aware: most colours are CSS variables that flip when
+// `.is-dark` is applied to the root, so we keep the customisations minimal.
 
-$color-navigation-background: #666;
-$color-navigation-background--hover: darken($color-navigation-background, 3%);
-
-$breakpoint-navigation-threshold: 870px;
-$increase-font-size-on-larger-screens: false;
-
-$multi: 1;
+// Keep the wide content limit for tables with many columns.
+$grid-max-width: 90rem;

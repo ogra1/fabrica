@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/static/images/ico_16px.png" />
+    <link rel="icon" href="/static/images/ico_32px.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fabrica - snap building factory"
+    />
+    <link rel="apple-touch-icon" href="/static/images/ico_32px.png" />
+    <title>Fabrica - snap building factory</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      // `light` is the default when nothing is stored.
+      document.documentElement.setAttribute(
+        'data-theme',
+        localStorage.getItem('fabrica-theme') || 'light'
+      );
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

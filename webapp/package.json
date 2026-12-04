@@ -1,41 +1,29 @@
 {
-  "name": "webapp",
-  "version": "0.1.0",
+  "name": "fabrica-webapp",
+  "version": "0.2.0",
   "private": true,
-  "dependencies": {
-    "@canonical/react-components": "^0.16.1",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^12.1.5",
-    "@testing-library/user-event": "^14.5.2",
-    "axios": "^1.22.0",
-    "moment": "^2.31.0",
-    "react": "17.0.1",
-    "react-dom": "17.0.1",
-    "react-scripts": "5.0.1",
-    "sass": "^1.77.0"
-  },
+  "type": "module",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "@canonical/react-components": "^4.19.0",
+    "axios": "^1.22.0",
+    "formik": "^2.4.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vanilla-framework": "^4.62.3"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "overrides": {
-    "react-useportal": "1.0.16"
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "jsdom": "^26.1.0",
+    "sass": "^1.77.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
   }
 }
