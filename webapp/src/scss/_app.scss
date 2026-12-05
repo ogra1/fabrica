@@ -32,9 +32,11 @@
         padding-right: 0;
     }
 
+    // the version/architecture entry itself gets a little breathing room
     .environment {
         color: #b9b9b9;
         font-size: 0.8rem;
+        padding: 0 0.5rem;
     }
 
     .p-navigation__items .p-navigation__link {
@@ -71,6 +73,87 @@
 }
 
 // ---------------------------------------------------------------------------
+// Navigation menu (popup at the menu toggle button)
+//
+// On narrow screens the framework turns the menu into a full-page overlay
+// (`.p-navigation--reduced.has-menu-open`). The menu only carries the
+// settings link and the theme toggle, which also live in the navigation
+// bar, so we suppress the overlay and style a small dropdown anchored at
+// the menu button instead.
+// ---------------------------------------------------------------------------
+.p-navigation.has-menu-open {
+    box-shadow: none;
+    height: auto;
+    overflow-y: visible;
+    position: relative;
+    width: auto;
+
+    // on narrow screens the framework expands the nav below the banner
+    // for the overlay menu -> keep it collapsed; the popup carries the
+    // items and the menu/theme buttons live in the banner
+    @media (width < #{$breakpoint-navigation-threshold}) {
+        .p-navigation__nav {
+            display: none;
+        }
+    }
+}
+
+.nav-menu {
+    position: relative;
+}
+
+.nav-menu__items {
+    @extend %vf-has-box-shadow;
+    // the popup belongs to the (always dark) app bar: keep the dark palette
+    // in both themes, including the theme toggle caret
+    background-color: #262626;
+    border-radius: 2px;
+    list-style: none;
+    margin: 0;
+    min-width: 12rem;
+    padding: 0.25rem 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 99; // below the sticky navigation, above everything else
+
+    .p-navigation__link {
+        color: #ffffff;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        width: auto;
+
+        &:hover,
+        &:focus {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        &:active {
+            background-color: #383838;
+            color: #ffffff;
+        }
+    }
+
+    .p-navigation__item {
+        max-width: none;
+    }
+
+    // no left highlight bar inside the popup, plain background instead
+    .p-navigation__item.is-selected > .p-navigation__link::before {
+        content: none;
+    }
+
+    .p-navigation__item.is-selected > .p-navigation__link {
+        background-color: #383838;
+    }
+
+    .p-navigation__link--menu-toggle {
+        display: none;
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Layout helpers
 // ---------------------------------------------------------------------------
 body {
@@ -79,11 +162,19 @@ body {
 }
 
 .section-header {
-    display: flex;
     align-items: center;
+    display: flex;
     justify-content: space-between;
+    padding-top: 1rem;
 
     h3 {
+        margin-bottom: 0;
+    }
+
+    // vanilla gives form controls a bottom margin that would push the
+    // button text off the caption's centred baseline (rc Button emits
+    // p-button--<appearance>, no .p-button base class)
+    [class*='p-button--'] {
         margin-bottom: 0;
     }
 }
