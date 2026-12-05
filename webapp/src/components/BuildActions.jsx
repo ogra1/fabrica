@@ -10,7 +10,7 @@ function BuildActions(props) {
             </a>
             {props.download ?
                 <a href={'/v1/builds/' + props.id + '/download'} title={T("download")} className="action" aria-label={T("download")}>
-                    <Icon name="export" className="action-icon"/>
+                    <Icon name="begin-downloading" className="action-icon"/>
                 </a>
                 :
                 ''

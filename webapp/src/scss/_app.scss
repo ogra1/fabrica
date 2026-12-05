@@ -3,11 +3,18 @@
 // Extra Vanilla icon patterns that we use but that are not part of the core
 // vf-p-icons set (they are defined in the framework, just not emitted by
 // default).
-@include vf-p-icon-export;
+@include vf-p-icon-begin-downloading;
 @include vf-p-icon-halfscreen-bar;
 @include vf-p-icon-applications;
 @include vf-p-icon-units;
 @include vf-p-icon-storage-pool;
+
+// halfscreen-bar sits in the always-dark app bar, so it stays white in
+// both themes (vanilla's light/dark variants would make it dark in the
+// light theme).
+#navigation .p-icon--halfscreen-bar {
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9v5a1 1 0 01-1 1H2a1 1 0 01-1-1V9h14zm-3-8a3 3 0 012.995 2.824L15 4v3h-1.5V4l-.007-.144a1.5 1.5 0 00-1.349-1.35L12 2.5H4l-.144.007a1.5 1.5 0 00-1.35 1.349L2.5 4v3H1V4a3 3 0 012.824-2.995L4 1h8z' fill='%23fff'  fill-rule='evenodd'/%3E%3C/svg%3E");
+}
 
 // ---------------------------------------------------------------------------
 // Top navigation
@@ -24,6 +31,15 @@
 
     .p-navigation__items .p-navigation__link {
         color: #ffffff;
+
+        // the framework hover/active/focus states re-apply the theme text
+        // colour, which would make the label invisible on the light hover
+        // background in the light theme -> keep it white always
+        &:hover,
+        &:focus,
+        &:active {
+            color: #ffffff;
+        }
     }
 
     // The app bar is always dark, so the menu caret stays white in both
@@ -77,12 +93,20 @@ body {
     display: flex;
     align-items: center;
     gap: 0.25rem;
+    justify-content: flex-end;
     white-space: nowrap;
 }
 
+// equalize the action elements (links and buttons render with different
+// default sizes) so their icons sit on the same baseline
 .action {
+    align-items: center;
+    display: flex;
     height: 1.75rem;
+    justify-content: center;
     line-height: 1;
+    margin: 0; // vanilla gives form controls a bottom margin that would
+                // nudge button-based actions up within the row
     padding: 0.125rem;
 }
 

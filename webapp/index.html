@@ -17,9 +17,14 @@
       // reads the theme from the is-light / is-dark class, so set both.
       (function () {
         var theme = localStorage.getItem('fabrica-theme') || 'light';
+        var cls = theme === 'dark' ? 'is-dark' : 'is-light';
         var root = document.documentElement;
         root.setAttribute('data-theme', theme);
-        root.classList.add(theme === 'dark' ? 'is-dark' : 'is-light');
+        root.classList.add(cls);
+        // some vanilla icon patterns theme via body.is-dark; body does not
+        // exist yet in this (head) script, so tag it when it does
+        function tagBody() { document.body.classList.add(cls); }
+        if (document.body) { tagBody(); } else { document.addEventListener('DOMContentLoaded', tagBody); }
       })();
     </script>
   </head>
