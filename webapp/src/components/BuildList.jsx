@@ -48,7 +48,7 @@ function BuildList({records, onDelete}) {
                 <Button onClick={handleCancelDelete} appearance="neutral">
                     {T('cancel')}
                 </Button>
-                <Button onClick={handleDoDelete} appearance="negative" className="u-no-margin--bottom" >
+                <Button onClick={handleDoDelete} appearance="negative">
                     {T('delete')}
                 </Button>
             </div>
@@ -64,7 +64,7 @@ function BuildList({records, onDelete}) {
                 {content: r.repo},
                 {content: r.branch},
                 {content: r.created},
-                {content: <BuildStatus status={r.status} />},
+                {content: <BuildStatus status={r.status} />, className: "u-align--center"},
                 {content: dur, className: "u-align--right"},
                 {content: <BuildActions id={r.id} download={r.download} onConfirmDelete={handleConfirmDelete}/>}
             ],

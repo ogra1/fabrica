@@ -23,21 +23,34 @@
     background-color: #262626;
     border-bottom: 1px solid #111111;
 
+    // the app name button is flush left, no horizontal padding
+    .p-navigation__logo .p-navigation__link {
+        align-items: center;
+        display: flex;
+        gap: 0.5rem;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
     .environment {
         color: #b9b9b9;
         font-size: 0.8rem;
-        padding: 0 0.75rem;
     }
 
     .p-navigation__items .p-navigation__link {
         color: #ffffff;
 
-        // the framework hover/active/focus states re-apply the theme text
-        // colour, which would make the label invisible on the light hover
-        // background in the light theme -> keep it white always
+        // the framework hover/active/focus states are theme aware and would
+        // flash the button white in the light theme -> keep the app bar
+        // buttons on a constant dark palette in both themes
         &:hover,
-        &:focus,
+        &:focus {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
         &:active {
+            background-color: #383838;
             color: #ffffff;
         }
     }
@@ -53,22 +66,8 @@
     }
 }
 
-// The theme toggle appears next to the menu button on small screens and
-// in the main nav bar on large screens; hide the duplicate accordingly.
 .theme-toggle-label {
     margin-left: 0.25rem;
-}
-
-@media (min-width: 1036px) {
-    .desktop-only {
-        display: list-item;
-    }
-}
-
-@media (max-width: 1035px) {
-    .desktop-only {
-        display: none;
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -197,6 +196,12 @@ pre {
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
+
+    // rc Button emits p-button--<appearance> (no .p-button base class)
+    [class*='p-button--'] {
+        align-self: center;
+        margin: 0;
+    }
 }
 
 // ---------------------------------------------------------------------------

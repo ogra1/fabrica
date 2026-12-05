@@ -56,6 +56,9 @@ function Header({environment}) {
                     <div className="p-navigation__logo">
                         <a href="/" className="p-navigation__link" onClick={closeMenu}>
                             <img src="/static/images/fabrica.png" alt="Fabrica" className="p-navigation__image" />
+                            <span className="environment" title="Fabrica version / architecture">
+                                {environment.version} {environment.arch}
+                            </span>
                         </a>
                     </div>
                     <ul className="p-navigation__items">
@@ -80,13 +83,8 @@ function Header({environment}) {
                         {navLinks()}
                     </ul>
                     <ul className="p-navigation__items is-right-shifted">
-                        <li className="p-navigation__item desktop-only">
-                            {themeButton(isDark ? 'Switch to light theme' : 'Switch to dark theme')}
-                        </li>
                         <li className="p-navigation__item">
-                            <span className="environment" title="Fabrica version / architecture">
-                                {environment.version} {environment.arch}
-                            </span>
+                            {themeButton(isDark ? 'Switch to light theme' : 'Switch to dark theme')}
                         </li>
                     </ul>
                 </nav>

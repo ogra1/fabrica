@@ -4,12 +4,12 @@ import {Icon} from "./Icon";
 
 function BuildStatus({status}) {
     if (status === 'complete') {
-        return <Icon name="success" />
+        return <Icon name="success" className="status-icon" />
     }
     if (status === 'failed') {
-        return <Icon name="error" />
+        return <Icon name="error" className="status-icon" />
     }
-    return <Spinner />;
+    return <Spinner className="status-icon" />
 }
 
 export default BuildStatus;
