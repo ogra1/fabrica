@@ -4,7 +4,8 @@ import {formatError, T} from "./Utils";
 import {Row, Notification, Button} from '@canonical/react-components';
 import DetailsCard from "./DetailsCard";
 
-// Calls `fn` immediately and then every `delay` ms until unmount.
+// Calls `fn` every `delay` ms until unmount (the first fetch happens in the
+// mount effect below).
 function usePoll(fn, delay) {
     const saved = useRef(fn);
     saved.current = fn;
@@ -18,8 +19,12 @@ function usePoll(fn, delay) {
 function BuildLog({buildId}) {
     const [build, setBuild] = useState({});
     const [error, setError] = useState('');
+    // Auto-follow the tail of the log. Off by default (as before the
+    // modernisation): while a build is running the user is usually reading
+    // from the start, so we only scroll when they turn it on.
     const [scrollLog, setScrollLog] = useState(false);
-    const logRef = useRef(null);
+    const scrollLogRef = useRef(scrollLog);
+    scrollLogRef.current = scrollLog;
 
     const getData = () => {
         api.buildGet(buildId).then(response => {
@@ -38,24 +43,35 @@ function BuildLog({buildId}) {
     usePoll(getData, 1000);
 
     const scrollToBottom = () => {
-        if (logRef.current) {
-            logRef.current.scrollTop = logRef.current.scrollHeight;
+        // only follow the tail while auto-scroll is active
+        if (scrollLogRef.current) {
+            window.scrollTo(0, document.body.scrollHeight);
         }
     };
 
     const handleScrollClick = () => {
         setScrollLog(s => {
             if (s) {
-                // turning auto-scroll off: jump to the top
+                // turning auto-scroll off: jump back to the top so the user
+                // can read from the start
                 requestAnimationFrame(() => {
-                    if (logRef.current) {
-                        logRef.current.scrollTop = 0;
-                    }
+                    window.scrollTo(0, 0);
                 });
             }
             return !s;
         });
     };
+
+    // The auto-scroll toggle. It is rendered twice while auto-scroll is on:
+    // once at the top (always reachable) and once at the bottom of the log
+    // (which is where the viewport sits, so it is the one that is actually
+    // in view). Both drive the same state.
+    const scrollToggle = (className) => (
+        scrollLog ?
+            <Button appearance="neutral" className={className} onClick={handleScrollClick}>{T('scroll-off')}</Button>
+            :
+            <Button appearance="brand" className={className} onClick={handleScrollClick}>{T('scroll-on')}</Button>
+    );
 
     const renderLog = () => {
         if (!build.logs) {
@@ -67,7 +83,7 @@ function BuildLog({buildId}) {
         }
 
         return (
-            <div className="log" ref={logRef}>
+            <div className="log">
                 {build.logs.map((l, i) => {
                     if (l.message.startsWith('milestone:')) {
                         return <p key={i} className="milestone">{l.message.replace('milestone:', '')}</p>;
@@ -96,13 +112,19 @@ function BuildLog({buildId}) {
                 {label: T('status'), value: T(build.status)},
             ]} />
 
-            {scrollLog ?
-                <Button appearance="neutral" className="scroll-button" onClick={handleScrollClick}>{T('scroll-off')}</Button>
-                :
-                <Button appearance="brand" className="scroll-button" onClick={handleScrollClick}>{T('scroll-on')}</Button>
-            }
+            {scrollToggle('scroll-button')}
 
             {renderLog()}
+
+            {scrollLog ?
+                <Row>
+                    <div className="u-align--right">
+                        {scrollToggle('scroll-button scroll-button--bottom')}
+                    </div>
+                </Row>
+                :
+                ''
+            }
         </Row>
     );
 }

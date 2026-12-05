@@ -7,7 +7,7 @@ import {Row, Notification} from '@canonical/react-components';
 import ImageList from "./ImageList";
 import ConnectionList from "./ConnectionList";
 
-// Calls `fn` every `delay` ms while `active` is true (plus once immediately).
+// Calls `fn` every `delay` ms while `active` is true.
 function usePoll(fn, delay, active = true) {
     const saved = useRef(fn);
     saved.current = fn;
@@ -16,7 +16,6 @@ function usePoll(fn, delay, active = true) {
         if (!active) {
             return;
         }
-        saved.current();
         const timer = setInterval(() => saved.current(), delay);
         return () => clearInterval(timer);
     }, [delay, active]);
@@ -90,6 +89,10 @@ function Home() {
         getDataRepos()
         getDataBuilds()
         getDataKeys()
+        // Fetch the image/connection state once on mount so the "waiting
+        // for LXD images" banner shows up while init is pulling them in.
+        getDataImages()
+        getDataConnections()
     }, []);
 
     // Poll builds every 30s
