@@ -56,14 +56,21 @@
 
         // the framework hover/active/focus states are theme aware and would
         // flash the button white in the light theme -> keep the app bar
-        // buttons on a constant dark palette in both themes
+        // buttons on a constant dark palette in both themes. The menu
+        // toggle carries aria-expanded, which the framework's base button
+        // rule turns into a light "active" background while the popup is
+        // open, so the aria-expanded state needs the same dark treatment
+        // as :hover/:focus/:active.
         &:hover,
-        &:focus {
+        &:focus,
+        &[aria-expanded='true'] {
             background-color: #333333;
             color: #ffffff;
         }
 
-        &:active {
+        &:active,
+        &[aria-pressed='true'],
+        &[aria-selected='true'] {
             background-color: #383838;
             color: #ffffff;
         }
