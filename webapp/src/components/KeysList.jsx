@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {formatError, T} from "./Utils";
 import {Button, MainTable} from "@canonical/react-components";
+import {EllipsisCell} from "./TableCell";
 import KeysAdd from "./KeysAdd";
 import api from "./api";
 
@@ -38,8 +39,8 @@ function KeysList({records, onCreate}) {
     let data = records.map(r => {
         return {
             columns: [
-                {content: r.name, role: 'rowheader'},
-                {content: r.created},
+                {content: <EllipsisCell text={r.name}>{r.name}</EllipsisCell>, role: 'rowheader'},
+                {content: <EllipsisCell text={r.created}>{r.created}</EllipsisCell>},
                 {content: ''}
             ],
         }

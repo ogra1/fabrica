@@ -3,6 +3,7 @@ import {T} from "./Utils";
 import {MainTable, Row, Modal, Button} from "@canonical/react-components";
 import BuildStatus from "./BuildStatus";
 import BuildActions from "./BuildActions";
+import {EllipsisCell} from "./TableCell";
 
 // Human readable duration from seconds
 function formatDuration(seconds) {
@@ -60,10 +61,10 @@ function BuildList({records, onDelete}) {
 
         return {
             columns: [
-                {content: r.name, role: 'rowheader'},
-                {content: r.repo},
-                {content: r.branch},
-                {content: r.created},
+                {content: <EllipsisCell text={r.name}>{r.name}</EllipsisCell>, role: 'rowheader'},
+                {content: <EllipsisCell text={r.repo}>{r.repo}</EllipsisCell>},
+                {content: <EllipsisCell text={r.branch}>{r.branch}</EllipsisCell>},
+                {content: <EllipsisCell text={r.created}>{r.created}</EllipsisCell>},
                 {content: <BuildStatus status={r.status} />, className: "u-align--center"},
                 {content: dur, className: "u-align--right"},
                 {content: <BuildActions id={r.id} download={r.download} onConfirmDelete={handleConfirmDelete}/>}

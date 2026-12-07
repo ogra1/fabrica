@@ -5,6 +5,7 @@ import RepoAdd from "./RepoAdd";
 import {MainTable, Row, Button} from "@canonical/react-components";
 import RepoActions from "./RepoActions";
 import RepoDelete from "./RepoDelete";
+import {EllipsisCell} from "./TableCell";
 
 function RepoList({records, keys, onBuild, onCreate, onDelete}) {
     const [showAdd, setShowAdd] = useState(false);
@@ -64,13 +65,13 @@ function RepoList({records, keys, onBuild, onCreate, onDelete}) {
     const data = records.map(r => {
         return {
             columns: [
-                {content: r.name, role: 'rowheader'},
-                {content: r.repo},
-                {content: r.branch},
-                {content: keyName(r.keyId)},
-                {content: r.hash},
-                {content: r.created},
-                {content: r.modified},
+                {content: <EllipsisCell text={r.name}>{r.name}</EllipsisCell>, role: 'rowheader'},
+                {content: <EllipsisCell text={r.repo}>{r.repo}</EllipsisCell>},
+                {content: <EllipsisCell text={r.branch}>{r.branch}</EllipsisCell>},
+                {content: <EllipsisCell text={keyName(r.keyId)}>{keyName(r.keyId)}</EllipsisCell>},
+                {content: <EllipsisCell text={r.hash}>{r.hash}</EllipsisCell>},
+                {content: <EllipsisCell text={r.created}>{r.created}</EllipsisCell>},
+                {content: <EllipsisCell text={r.modified}>{r.modified}</EllipsisCell>},
                 {content: <RepoActions id={r.id} onBuild={onBuild} onDelete={handleDeleteClick} />},
             ],
         }

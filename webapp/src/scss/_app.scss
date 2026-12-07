@@ -4,16 +4,28 @@
 // vf-p-icons set (they are defined in the framework, just not emitted by
 // default).
 @include vf-p-icon-begin-downloading;
-@include vf-p-icon-halfscreen-bar;
 @include vf-p-icon-applications;
 @include vf-p-icon-units;
 @include vf-p-icon-storage-pool;
 
-// halfscreen-bar sits in the always-dark app bar, so it stays white in
-// both themes (vanilla's light/dark variants would make it dark in the
-// light theme).
-#navigation .p-icon--halfscreen-bar {
-    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 9v5a1 1 0 01-1 1H2a1 1 0 01-1-1V9h14zm-3-8a3 3 0 012.995 2.824L15 4v3h-1.5V4l-.007-.144a1.5 1.5 0 00-1.349-1.35L12 2.5H4l-.144.007a1.5 1.5 0 00-1.35 1.349L2.5 4v3H1V4a3 3 0 012.824-2.995L4 1h8z' fill='%23fff'  fill-rule='evenodd'/%3E%3C/svg%3E");
+// ---------------------------------------------------------------------------
+// Theme toggle icons
+//
+// The conventional light/dark scheme: a sun while the light theme is
+// active (click to switch to dark) and a moon sickle while the dark
+// theme is active (click to switch to light). Vanilla has no moon/sun
+// icons, so they are defined here as inline data-URI SVGs in the same
+// style as the framework icons. Both sit in the always-dark app bar, so
+// they stay white in both themes.
+// ---------------------------------------------------------------------------
+.p-icon--theme-sun {
+    @extend %icon;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2'/%3E%3Cpath d='M12 20v2'/%3E%3Cpath d='m4.93 4.93 1.41 1.41'/%3E%3Cpath d='m17.66 17.66 1.41 1.41'/%3E%3Cpath d='M2 12h2'/%3E%3Cpath d='M20 12h2'/%3E%3Cpath d='m6.34 17.66-1.41 1.41'/%3E%3Cpath d='m19.07 4.93-1.41 1.41'/%3E%3C/svg%3E");
+}
+
+.p-icon--theme-moon {
+    @extend %icon;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
 }
 
 // ---------------------------------------------------------------------------
@@ -70,6 +82,15 @@
 
 .theme-toggle-label {
     margin-left: 0.25rem;
+}
+
+// the icon-only theme toggle in the header bar is a square button
+.theme-toggle--icon {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
 }
 
 // ---------------------------------------------------------------------------
@@ -152,6 +173,18 @@
         display: none;
     }
 }
+
+// ---------------------------------------------------------------------------
+// Table cells with ellipsis tooltips
+//
+// Vanilla ellipsizes overflowing td/th content (overflow: hidden +
+// text-overflow: ellipsis on the cell, table-layout: fixed). The
+// EllipsisCell wrapper (components/TableCell.jsx) adds a native title
+// tooltip whenever the cell content is actually clipped. The wrapper is
+// a plain inline span on purpose: it must not affect the table layout,
+// the td keeps doing the truncation and the measurement happens on the
+// td (see the component).
+// ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
 // Layout helpers

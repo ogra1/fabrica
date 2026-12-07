@@ -66,15 +66,22 @@ function Header({environment}) {
         );
     });
 
-    const themeButton = (label) => (
+    // The icon follows the conventional light/dark scheme: a sun while
+    // the light theme is active (click to switch to dark), a moon sickle
+    // while the dark theme is active (click to switch to light). The
+    // header bar variant is icon-only; the popup menu entry keeps a text
+    // label next to the icon.
+    const themeButton = (label, iconOnly) => (
         <button
-            className="p-navigation__link theme-toggle"
+            className={'p-navigation__link theme-toggle' + (iconOnly ? ' theme-toggle--icon' : '')}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={label}
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
         >
-            <Icon name="halfscreen-bar" />
-            <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+            <Icon name={isDark ? 'theme-moon' : 'theme-sun'} />
+            {iconOnly ? null : (
+                <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+            )}
         </button>
     );
 
@@ -113,7 +120,7 @@ function Header({environment}) {
                             </div>
                         </li>
                         <li className="p-navigation__item">
-                            {themeButton('Toggle theme')}
+                            {themeButton(isDark ? 'Switch to light theme' : 'Switch to dark theme', true)}
                         </li>
                     </ul>
                 </div>
@@ -124,7 +131,7 @@ function Header({environment}) {
                     </ul>
                     <ul className="p-navigation__items is-right-shifted">
                         <li className="p-navigation__item">
-                            {themeButton(isDark ? 'Switch to light theme' : 'Switch to dark theme')}
+                            {themeButton(isDark ? 'Switch to light theme' : 'Switch to dark theme', true)}
                         </li>
                     </ul>
                 </nav>
