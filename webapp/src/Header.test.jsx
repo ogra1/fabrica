@@ -37,30 +37,38 @@ describe('Header theme toggle', () => {
         '.p-navigation__banner .theme-toggle, .p-navigation__nav .theme-toggle');
     const menuToggle = () => document.querySelector('.nav-menu__items .theme-toggle');
 
-    it('shows a moon icon with a text label in the dark theme', () => {
+    // The header bar shows the CURRENT theme's icon (state indicator),
+    // the popup menu entry shows the icon of the theme it switches TO,
+    // so that icon and its text label agree.
+    it('in the dark theme: bar shows a moon, the menu entry a sun labelled "Light"', () => {
         document.documentElement.classList.add('is-dark');
         document.documentElement.dataset.theme = 'dark';
         render(<Header environment={{version: '0.2.0', arch: 'amd64'}} />);
+        // bar: current state = dark = moon
         const toggle = barToggle();
         expect(toggle.querySelector('.p-icon--theme-moon')).not.toBeNull();
         expect(toggle.querySelector('.p-icon--theme-sun')).toBeNull();
-        // the popup menu entry keeps its text label
+        // menu: switch target = light = sun, next to the "Light" label
         fireEvent.click(screen.getByRole('button', {name: 'Menu'}));
         expect(menuToggle().textContent).toContain('Light');
-        expect(menuToggle().querySelector('.p-icon--theme-moon')).not.toBeNull();
+        expect(menuToggle().querySelector('.p-icon--theme-sun')).not.toBeNull();
+        expect(menuToggle().querySelector('.p-icon--theme-moon')).toBeNull();
     });
 
-    it('shows a sun icon with a text label in the light theme', () => {
+    it('in the light theme: bar shows a sun, the menu entry a moon labelled "Dark"', () => {
         document.documentElement.classList.remove('is-dark');
         document.documentElement.classList.add('is-light');
         document.documentElement.dataset.theme = 'light';
         render(<Header environment={{version: '0.2.0', arch: 'amd64'}} />);
+        // bar: current state = light = sun
         const toggle = barToggle();
         expect(toggle.querySelector('.p-icon--theme-sun')).not.toBeNull();
         expect(toggle.querySelector('.p-icon--theme-moon')).toBeNull();
+        // menu: switch target = dark = moon, next to the "Dark" label
         fireEvent.click(screen.getByRole('button', {name: 'Menu'}));
         expect(menuToggle().textContent).toContain('Dark');
-        expect(menuToggle().querySelector('.p-icon--theme-sun')).not.toBeNull();
+        expect(menuToggle().querySelector('.p-icon--theme-moon')).not.toBeNull();
+        expect(menuToggle().querySelector('.p-icon--theme-sun')).toBeNull();
     });
 
     it('the header bar toggle is icon-only (no text label)', () => {

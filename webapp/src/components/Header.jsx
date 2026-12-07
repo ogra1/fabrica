@@ -66,24 +66,34 @@ function Header({environment}) {
         );
     });
 
-    // The icon follows the conventional light/dark scheme: a sun while
-    // the light theme is active (click to switch to dark), a moon sickle
-    // while the dark theme is active (click to switch to light). The
-    // header bar variant is icon-only; the popup menu entry keeps a text
-    // label next to the icon.
-    const themeButton = (label, iconOnly) => (
-        <button
-            className={'p-navigation__link theme-toggle' + (iconOnly ? ' theme-toggle--icon' : '')}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={label}
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        >
-            <Icon name={isDark ? 'theme-moon' : 'theme-sun'} />
-            {iconOnly ? null : (
-                <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
-            )}
-        </button>
-    );
+    // Light/dark toggle, rendered in two places with two different icon
+    // conventions:
+    //
+    //  - the header bar variant is icon-only and shows the icon of the
+    //    CURRENT theme (moon while dark, sun while light) as a state
+    //    indicator;
+    //  - the popup menu entry carries a text label naming the theme you
+    //    would switch to, so its icon shows the TARGET theme instead,
+    //    keeping icon and label in sync ("Light" -> sun, "Dark" -> moon).
+    const themeButton = (label, iconOnly) => {
+        const targetIsDark = !isDark;
+        // bar reflects the current state, menu reflects the switch target
+        const currentIcon = isDark ? 'theme-moon' : 'theme-sun';
+        const targetIcon = targetIsDark ? 'theme-moon' : 'theme-sun';
+        return (
+            <button
+                className={'p-navigation__link theme-toggle' + (iconOnly ? ' theme-toggle--icon' : '')}
+                aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+                title={label}
+                onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            >
+                <Icon name={iconOnly ? currentIcon : targetIcon} />
+                {iconOnly ? null : (
+                    <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+                )}
+            </button>
+        );
+    };
 
     return (
         <header id="navigation" className={'p-navigation p-navigation--reduced' + (menuOpen ? ' has-menu-open' : '')}>

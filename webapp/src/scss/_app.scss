@@ -84,10 +84,20 @@
     margin-left: 0.25rem;
 }
 
-// the icon-only theme toggle in the header bar is a square button
+// The icon-only theme toggle in the header bar.
+//
+// The banner buttons all share the same vertical padding, but the Menu
+// button's content is a text line (line-height 1.5rem) while this button
+// only holds a 1rem icon, which made it 8px shorter and shifted it off
+// the Menu button's baseline. Give the icon button the same content
+// height as a text line so both buttons end up the same height and the
+// icons/text line up.
 .theme-toggle--icon {
     align-items: center;
     display: flex;
+    // match the navigation link's line-height so the button is exactly as
+    // tall as the neighbouring "Menu" button
+    min-height: 1.5rem;
     justify-content: center;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
