@@ -86,21 +86,42 @@
 
 // The icon-only theme toggle in the header bar.
 //
-// The banner buttons all share the same vertical padding, but the Menu
-// button's content is a text line (line-height 1.5rem) while this button
-// only holds a 1rem icon, which made it 8px shorter and shifted it off
-// the Menu button's baseline. Give the icon button the same content
-// height as a text line so both buttons end up the same height and the
-// icons/text line up.
+// The bar buttons all share the same vertical padding, but the text
+// buttons' content is a text line whose height follows the link
+// line-height, while this button only holds a 1rem (16px) icon. That
+// made it shorter than its neighbours (8px at the banner breakpoint,
+// where the line-height is 1.5rem) and shifted it off their baseline.
+//
+// The fix mirrors the text line height exactly, per breakpoint:
+//
+//   - narrow screens (< 1036px, banner layout): the navigation links
+//     use the default line-height of 1.5rem, so the content box gets
+//     min-height: 1.5rem;
+//   - wide screens (>= 1036px, nav layout): .p-navigation--reduced
+//     shrinks the links to font-size .875rem / line-height 1rem, so the
+//     content box gets min-height: 1rem there.
+//
+// Both min-heights must be applied with box-sizing: content-box:
+// vanilla sets border-box globally, and with border-box the min-height
+// would be measured *including* the vertical padding, i.e. it would
+// never exceed the button's natural height and have no effect (that was
+// the bug in the first attempt). With content-box the value applies to
+// the content box only, so the button matches its neighbours exactly
+// (verified by measurement in headless chromium: 48px vs 48px at 900px
+// viewport, 32px vs 32px at 1400px, icon centred within 0.5px).
 .theme-toggle--icon {
     align-items: center;
+    box-sizing: content-box;
     display: flex;
-    // match the navigation link's line-height so the button is exactly as
-    // tall as the neighbouring "Menu" button
-    min-height: 1.5rem;
     justify-content: center;
+    min-height: 1.5rem;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
+
+    @media (width >= #{$breakpoint-navigation-threshold}) {
+        // match the reduced navigation's line-height on wide screens
+        min-height: 1rem;
+    }
 }
 
 // ---------------------------------------------------------------------------
