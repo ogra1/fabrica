@@ -92,35 +92,37 @@
 // made it shorter than its neighbours (8px at the banner breakpoint,
 // where the line-height is 1.5rem) and shifted it off their baseline.
 //
-// The fix mirrors the text line height exactly, per breakpoint:
+// The fix sets min-height to line-height + vertical padding, per
+// breakpoint, keeping the framework's border-box sizing:
 //
 //   - narrow screens (< 1036px, banner layout): the navigation links
-//     use the default line-height of 1.5rem, so the content box gets
-//     min-height: 1.5rem;
+//     use the default line-height of 1.5rem and .75rem (12px) vertical
+//     padding, so the button gets min-height: calc(1.5rem + 1.5rem)
+//     = 3rem;
 //   - wide screens (>= 1036px, nav layout): .p-navigation--reduced
-//     shrinks the links to font-size .875rem / line-height 1rem, so the
-//     content box gets min-height: 1rem there.
+//     shrinks the links to line-height 1rem with .5rem (8px) vertical
+//     padding, so the button gets min-height: 2rem.
 //
-// Both min-heights must be applied with box-sizing: content-box:
-// vanilla sets border-box globally, and with border-box the min-height
-// would be measured *including* the vertical padding, i.e. it would
-// never exceed the button's natural height and have no effect (that was
-// the bug in the first attempt). With content-box the value applies to
-// the content box only, so the button matches its neighbours exactly
-// (verified by measurement in headless chromium: 48px vs 48px at 900px
-// viewport, 32px vs 32px at 1400px, icon centred within 0.5px).
+// Do NOT switch to box-sizing: content-box for this: the navigation
+// links carry a large horizontal padding (1.5rem per side from the
+// banner rule) that border-box accounting relies on, and flipping the
+// box model made the button 48px wider, pushing the icon off the right
+// edge of the screen (measured). With border-box the min-height simply
+// has to include the padding explicitly (verified by measurement in
+// headless chromium: 48px vs 48px at 900px viewport with the button
+// flush to the right edge, 32px vs 32px at 1400px).
 .theme-toggle--icon {
     align-items: center;
-    box-sizing: content-box;
     display: flex;
     justify-content: center;
-    min-height: 1.5rem;
+    // 1.5rem line-height + 2 x .75rem padding (narrow banner layout)
+    min-height: calc(1.5rem + 1.5rem);
     padding-left: 0.5rem;
     padding-right: 0.5rem;
 
     @media (width >= #{$breakpoint-navigation-threshold}) {
-        // match the reduced navigation's line-height on wide screens
-        min-height: 1rem;
+        // 1rem line-height + 2 x .5rem padding (reduced nav, wide screens)
+        min-height: 2rem;
     }
 }
 
@@ -173,7 +175,11 @@
         color: #ffffff;
         padding-left: 1rem;
         padding-right: 1rem;
-        width: auto;
+        // stretch to the full popup width: <a> elements inherit width: 100%
+        // from the framework's navigation link, but <button> elements do not
+        // (UA default is fit-content), which left the theme entry short of
+        // the menu width -- set it explicitly for both
+        width: 100%;
 
         &:hover,
         &:focus {

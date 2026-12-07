@@ -89,7 +89,9 @@ function Header({environment}) {
             >
                 <Icon name={iconOnly ? currentIcon : targetIcon} />
                 {iconOnly ? null : (
-                    <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+                    <span className="theme-toggle-label">
+                        {isDark ? 'Light' : 'Dark'} theme
+                    </span>
                 )}
             </button>
         );

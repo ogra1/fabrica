@@ -48,9 +48,9 @@ describe('Header theme toggle', () => {
         const toggle = barToggle();
         expect(toggle.querySelector('.p-icon--theme-moon')).not.toBeNull();
         expect(toggle.querySelector('.p-icon--theme-sun')).toBeNull();
-        // menu: switch target = light = sun, next to the "Light" label
+        // menu: switch target = light = sun, next to the "Light theme" label
         fireEvent.click(screen.getByRole('button', {name: 'Menu'}));
-        expect(menuToggle().textContent).toContain('Light');
+        expect(menuToggle().textContent).toContain('Light theme');
         expect(menuToggle().querySelector('.p-icon--theme-sun')).not.toBeNull();
         expect(menuToggle().querySelector('.p-icon--theme-moon')).toBeNull();
     });
@@ -64,9 +64,9 @@ describe('Header theme toggle', () => {
         const toggle = barToggle();
         expect(toggle.querySelector('.p-icon--theme-sun')).not.toBeNull();
         expect(toggle.querySelector('.p-icon--theme-moon')).toBeNull();
-        // menu: switch target = dark = moon, next to the "Dark" label
+        // menu: switch target = dark = moon, next to the "Dark theme" label
         fireEvent.click(screen.getByRole('button', {name: 'Menu'}));
-        expect(menuToggle().textContent).toContain('Dark');
+        expect(menuToggle().textContent).toContain('Dark theme');
         expect(menuToggle().querySelector('.p-icon--theme-moon')).not.toBeNull();
         expect(menuToggle().querySelector('.p-icon--theme-sun')).toBeNull();
     });
