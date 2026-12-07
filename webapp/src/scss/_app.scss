@@ -38,10 +38,29 @@
     // the app name button is flush left, no horizontal padding
     .p-navigation__logo .p-navigation__link {
         align-items: center;
+        color: #ffffff;
         display: flex;
         gap: 0.5rem;
         padding-left: 0;
         padding-right: 0;
+
+        // the app bar is permanently dark: keep the logo link on the dark
+        // palette in both themes. The framework's hover/focus/active/aria
+        // states use theme-aware colours that flash white in the light
+        // theme (same treatment as the items below).
+        &:hover,
+        &:focus,
+        &[aria-expanded='true'] {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        &:active,
+        &[aria-pressed='true'],
+        &[aria-selected='true'] {
+            background-color: #383838;
+            color: #ffffff;
+        }
     }
 
     // the version/architecture entry itself gets a little breathing room
